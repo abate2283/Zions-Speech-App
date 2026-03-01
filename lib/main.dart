@@ -1,9 +1,24 @@
 // lib/main.dart
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'speak_screen.dart';
+import 'models/category_model.dart';
+import 'models/item_model.dart';
 
 
-void main() {
+
+
+
+
+
+
+void main() async {
+  await Hive.initFlutter();
+
+  Hive.registerAdapter(ItemModelAdapter());
+  Hive.registerAdapter(CategoryModelAdapter());
+
+  await Hive.openBox<CategoryModel>('categories');
   runApp(const ZionsTalkingApp());
 }
 
@@ -125,7 +140,7 @@ class ZionsTalkingApp extends StatelessWidget {
 final Map<String, Map<String, dynamic>> allCategories = {
   "Food": {
     'color': Colors.orange,
-    'icon': 'assets/images/apple.png',
+    'icon': 'assets/images/apple.png  ',
     'items': [
       {'label': 'Apple', 'image': 'assets/images/apple.png'},
       {'label': 'Water', 'image': 'assets/images/water.png'},
