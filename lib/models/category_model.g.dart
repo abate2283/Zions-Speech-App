@@ -8,7 +8,7 @@ part of 'category_model.dart';
 
 class CategoryModelAdapter extends TypeAdapter<CategoryModel> {
   @override
-  final int typeId = 2;
+  final int typeId = 1;
 
   @override
   CategoryModel read(BinaryReader reader) {
@@ -18,20 +18,23 @@ class CategoryModelAdapter extends TypeAdapter<CategoryModel> {
     };
     return CategoryModel(
       name: fields[0] as String,
-      icon: fields[1] as String,
-      items: (fields[2] as List).cast<ItemModel>(),
+      colorValue: fields[1] as int,
+      iconPath: fields[2] as String,
+      items: (fields[3] as List).cast<ItemModel>(),
     );
   }
 
   @override
   void write(BinaryWriter writer, CategoryModel obj) {
     writer
-      ..writeByte(3)
+      ..writeByte(4)
       ..writeByte(0)
       ..write(obj.name)
       ..writeByte(1)
-      ..write(obj.icon)
+      ..write(obj.colorValue)
       ..writeByte(2)
+      ..write(obj.iconPath)
+      ..writeByte(3)
       ..write(obj.items);
   }
 

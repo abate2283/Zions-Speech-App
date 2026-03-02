@@ -8,7 +8,7 @@ part of 'item_model.dart';
 
 class ItemModelAdapter extends TypeAdapter<ItemModel> {
   @override
-  final int typeId = 1;
+  final int typeId = 0;
 
   @override
   ItemModel read(BinaryReader reader) {

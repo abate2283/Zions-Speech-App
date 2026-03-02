@@ -1,14 +1,10 @@
 // lib/main.dart
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:zions_talking_app/services/database_service.dart';
 import 'speak_screen.dart';
 import 'models/category_model.dart';
 import 'models/item_model.dart';
-
-
-
-
-
 
 
 
@@ -19,6 +15,9 @@ void main() async {
   Hive.registerAdapter(CategoryModelAdapter());
 
   await Hive.openBox<CategoryModel>('categories');
+
+  // Seed database only if empty
+  await DatabaseService.seedDatabaseIfEmpty(allCategories);
   runApp(const ZionsTalkingApp());
 }
 
@@ -37,105 +36,7 @@ class ZionsTalkingApp extends StatelessWidget {
 /// ---------------------
 /// DYNAMIC CATEGORY MAP
 ///final Map<String, Map<String, dynamic>> allCategories = {
-//   "Food": {
-//     'color': Colors.orange,
-//     'icon': 'assets/images/apple.png',
-//     'items': [
-//       {'label': 'Apple', 'image': 'assets/images/apple.png'},
-//       {'label': 'Water', 'image': 'assets/images/water.png'},
-//       {'label': 'Juice', 'image': 'assets/images/juice.png'},
-//       {'label': 'Snack', 'image': 'assets/images/snack.png'},
-//     ],
-//   },
-//
-//   "Needs": {
-//     'color': Colors.green,
-//     'icon': 'assets/images/help.png',
-//     'items': [
-//       {'label': 'Help', 'image': 'assets/images/help.png'},
-//       {'label': 'Bathroom', 'image': 'assets/images/toilet.png'},
-//       {'label': 'Break', 'image': 'assets/images/break.png'},
-//       {'label': 'Stop', 'image': 'assets/images/stop.png'},
-//     ],
-//   },
-//
-//   "Emotions": {
-//     'color': Colors.pink,
-//     'icon': 'assets/images/happy.png',
-//     'items': [
-//       {'label': 'Happy', 'image': 'assets/images/happy.png'},
-//       {'label': 'Sad', 'image': 'assets/images/sad.png'},
-//       {'label': 'Mad', 'image': 'assets/images/mad.png'},
-//       {'label': 'Excited', 'image': 'assets/images/excited.png'},
-//     ],
-//   },
-//
-//   "Family": {
-//     'color': Colors.blue,
-//     'icon': 'assets/images/daddy.png',
-//     'items': [
-//       {'label': 'Daddy', 'image': 'assets/images/daddy.png'},
-//       {'label': 'Mommy', 'image': 'assets/images/mommy.png'},
-//       {'label': 'Brother', 'image': 'assets/images/brother.png'},
-//       {'label': 'Sister', 'image': 'assets/images/sister.png'},
-//     ],
-//   },
-//
-//   "Home": {
-//     'color': Colors.brown,
-//     'icon': 'assets/images/home.png',
-//     'items': [
-//       {'label': 'Bed', 'image': 'assets/images/bed.png'},
-//       {'label': 'TV', 'image': 'assets/images/tv.png'},
-//       {'label': 'Kitchen', 'image': 'assets/images/kitchen.png'},
-//       {'label': 'Bath', 'image': 'assets/images/bath.png'},
-//     ],
-//   },
-//
-//   "School": {
-//     'color': Colors.deepPurple,
-//     'icon': 'assets/images/school.png',
-//     'items': [
-//       {'label': 'Teacher', 'image': 'assets/images/teacher.png'},
-//       {'label': 'Class', 'image': 'assets/images/class.png'},
-//       {'label': 'Homework', 'image': 'assets/images/homework.png'},
-//       {'label': 'Bus', 'image': 'assets/images/bus.png'},
-//     ],
-//   },
-//
-//   "Outdoor": {
-//     'color': Colors.teal,
-//     'icon': 'assets/images/tree.png',
-//     'items': [
-//       {'label': 'Park', 'image': 'assets/images/park.png'},
-//       {'label': 'Playground', 'image': 'assets/images/playground.png'},
-//       {'label': 'Walk', 'image': 'assets/images/walk.png'},
-//       {'label': 'Bike', 'image': 'assets/images/bike.png'},
-//     ],
-//   },
-//
-//   "Activities": {
-//     'color': Colors.redAccent,
-//     'icon': 'assets/images/play.png',
-//     'items': [
-//       {'label': 'Read', 'image': 'assets/images/read.png'},
-//       {'label': 'Draw', 'image': 'assets/images/draw.png'},
-//       {'label': 'Music', 'image': 'assets/images/music.png'},
-//       {'label': 'Game', 'image': 'assets/images/game.png'},
-//     ],
-//   },
-//
-//   "Medical": {
-//     'color': Colors.red,
-//     'icon': 'assets/images/doctor.png',
-//     'items': [
-//       {'label': 'Doctor', 'image': 'assets/images/doctor.png'},
-//       {'label': 'Medicine', 'image': 'assets/images/medicine.png'},
-//       {'label': 'Hurt', 'image': 'assets/images/hurt.png'},
-//       {'label': 'Hospital', 'image': 'assets/images/hospital.png'},
-//     ],
-//   },
-// };
+
 
 final Map<String, Map<String, dynamic>> allCategories = {
   "Food": {
@@ -144,7 +45,40 @@ final Map<String, Map<String, dynamic>> allCategories = {
     'items': [
       {'label': 'Apple', 'image': 'assets/images/apple.png'},
       {'label': 'Water', 'image': 'assets/images/water.png'},
-      // add more food items
+      {'label': 'Juice', 'image': 'assets/images/juice.png'},
+      {'label': 'Snack', 'image': 'assets/images/snack.png'},
+    ],
+  },
+
+"Home": {
+  'color': Colors.brown,
+  'icon': 'assets/images/home.png',
+  'items': [
+    {'label': 'Bed', 'image': 'assets/images/bed.png'},
+    {'label': 'TV', 'image': 'assets/images/tv.png'},
+    {'label': 'Kitchen', 'image': 'assets/images/kitchen.png'},
+    {'label': 'Bath', 'image': 'assets/images/bath.png'},
+  ],
+},
+"Outdoor": {
+    'color': Colors.teal,
+    'icon': 'assets/images/tree.png',
+    'items': [
+      {'label': 'Park', 'image': 'assets/images/park.png'},
+      {'label': 'Playground', 'image': 'assets/images/playground.png'},
+      {'label': 'Walk', 'image': 'assets/images/walk.png'},
+      {'label': 'Bike', 'image': 'assets/images/bike.png'},
+    ],
+  },
+
+    "Activities": {
+    'color': Colors.redAccent,
+    'icon': 'assets/images/play.png',
+    'items': [
+      {'label': 'Read', 'image': 'assets/images/read.png'},
+      {'label': 'Draw', 'image': 'assets/images/draw.png'},
+      {'label': 'Music', 'image': 'assets/images/music.png'},
+      {'label': 'Game', 'image': 'assets/images/game.png'},
     ],
   },
   "Needs": {
@@ -154,6 +88,19 @@ final Map<String, Map<String, dynamic>> allCategories = {
       {'label': 'Help', 'image': 'assets/images/help.png'},
       {'label': 'Toilet', 'image': 'assets/images/toilet.png'},
       {'label': 'Potty', 'image': 'assets/images/potty.png'},
+      {'label': 'Break', 'image': 'assets/images/break.png'},
+      {'label': 'Stop', 'image': 'assets/images/stop.png'},
+
+    ],
+  },
+    "Medical": {
+    'color': Colors.red,
+    'icon': 'assets/images/doctor.png',
+    'items': [
+      {'label': 'Doctor', 'image': 'assets/images/doctor.png'},
+      {'label': 'Medicine', 'image': 'assets/images/medicine.png'},
+      {'label': 'Hurt', 'image': 'assets/images/hurt.png'},
+      {'label': 'Hospital', 'image': 'assets/images/hospital.png'},
     ],
   },
   "Emotions": {
@@ -162,8 +109,21 @@ final Map<String, Map<String, dynamic>> allCategories = {
     'items': [
       {'label': 'Happy', 'image': 'assets/images/happy.png'},
       {'label': 'Sad', 'image': 'assets/images/sad.png'},
+      {'label': 'Mad', 'image': 'assets/images/mad.png'},
+       {'label': 'Excited', 'image': 'assets/images/excited.png'},
     ],
   },
+    "School": {
+    'color': Colors.deepPurple,
+    'icon': 'assets/images/school.png',
+    'items': [
+      {'label': 'Teacher', 'image': 'assets/images/teacher.png'},
+      {'label': 'Class', 'image': 'assets/images/class.png'},
+      {'label': 'Homework', 'image': 'assets/images/homework.png'},
+      {'label': 'Bus', 'image': 'assets/images/bus.png'},
+    ],
+  },
+
   "Family": {
     'color': Colors.blue,
     'icon': 'assets/images/daddy.png',
@@ -176,28 +136,6 @@ final Map<String, Map<String, dynamic>> allCategories = {
   },
 };
 
-/// ---------------------
-/// Add new categories here
-// final Map<String, Map<String, dynamic>> allCategories = {
-//   "Food": {
-//     'color': Colors.orange,
-//     'icon': 'assets/images/apple.png',
-//   },
-//   "Needs": {
-//     'color': Colors.green,
-//     'icon': 'assets/images/help.png',
-//   },
-//   "Emotions": {
-//     'color': Colors.pink,
-//     'icon': 'assets/images/happy.png',
-//   },
-//   "Family": {
-//     'color': Colors.blue,
-//     'icon': 'assets/images/daddy.png',
-//   },
-// };
-
-/// ---------------------
 /// HOME SCREEN
 /// ---------------------
 class CategoryScreen extends StatelessWidget {
@@ -210,20 +148,36 @@ class CategoryScreen extends StatelessWidget {
         title: const Text("Zion's Talking App"),
         backgroundColor: Colors.deepPurple,
       ),
-      body: GridView.count(
-        crossAxisCount: 2,
-        padding: const EdgeInsets.all(20),
-        crossAxisSpacing: 20,
-        mainAxisSpacing: 20,
-        children: allCategories.keys
-            .map(
-              (category) => CategoryButton(
-            title: category,
-            categoryData: allCategories[category]!,
-          ),
-        )
-            .toList(),
+      body: ValueListenableBuilder(
+        valueListenable: Hive.box<CategoryModel>('categories').listenable(),
+        builder: (context, Box<CategoryModel> box, _) {
+
+          final categories = box.values.toList();
+
+          return GridView.builder(
+            padding: const EdgeInsets.all(20),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              crossAxisSpacing: 20,
+              mainAxisSpacing: 20,
+            ),
+            itemCount: categories.length,
+            itemBuilder: (context, index) {
+
+              final category = categories[index];
+
+
+              return CategoryButton(
+                category: category,
+                title: category.title,
+                categoryData: category.data,
+              );
+            },
+          );
+        },
       ),
+
+
     );
   }
 }
@@ -231,14 +185,18 @@ class CategoryScreen extends StatelessWidget {
 /// ---------------------
 /// CATEGORY BUTTON
 /// ---------------------
+///
+
 class CategoryButton extends StatefulWidget {
   final String title;
   final Map<String, dynamic> categoryData;
+  final CategoryModel category; // store the category
 
   const CategoryButton({
     super.key,
     required this.title,
     required this.categoryData,
+    required this.category,
   });
 
   @override
@@ -279,63 +237,33 @@ class _CategoryButtonState extends State<CategoryButton>
       context,
       MaterialPageRoute(
         builder: (context) =>
-            SpeakScreen(categoryKey: widget.title), // existing SpeakScreen
+            SpeakScreen(categoryKey: widget.title),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final color = widget.categoryData['color'] as Color;
-    final iconPath = widget.categoryData['icon'] as String;
+    // Use default color if the category color is null
+    final buttonColor = widget.category.color ?? Colors.deepPurple;
 
     return GestureDetector(
       onTap: _onTap,
-      child: AnimatedBuilder(
-        animation: _animation,
-        builder: (context, child) {
-          final scale = 1 + _animation.value;
-          return Transform.scale(
-            scale: scale,
-            child: child,
-          );
-        },
+      child: ScaleTransition(
+        scale: Tween<double>(begin: 1.0, end: 0.9).animate(_animation),
         child: Container(
           decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: color.withOpacity(0.6),
-                spreadRadius: 2,
-                blurRadius: 8,
-                offset: const Offset(0, 4),
-              ),
-            ],
+            color: buttonColor,
+            borderRadius: BorderRadius.circular(12),
           ),
           child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Icon or image
-                ClipOval(
-                  child: Image.asset(
-                    iconPath,
-                    width: 60,
-                    height: 60,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  widget.title,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-              ],
+            child: Text(
+              widget.title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ),
@@ -343,6 +271,120 @@ class _CategoryButtonState extends State<CategoryButton>
     );
   }
 }
+
+// class CategoryButton extends StatefulWidget {
+//   final String title;
+//   final Map<String, dynamic> categoryData;
+//
+//   const CategoryButton({
+//     super.key,
+//     required this.title,
+//     required this.categoryData, required CategoryModel category,
+//   });
+//
+//   @override
+//   State<CategoryButton> createState() => _CategoryButtonState();
+// }
+
+//
+// class _CategoryButtonState extends State<CategoryButton>
+//     with SingleTickerProviderStateMixin {
+//   late final AnimationController _controller;
+//   late final Animation<double> _animation;
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//
+//     // Animation for pop/bounce effect
+//     _controller = AnimationController(
+//       vsync: this,
+//       duration: const Duration(milliseconds: 100),
+//       lowerBound: 0.0,
+//       upperBound: 0.1,
+//     );
+//     _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+//   }
+//
+//   @override
+//   void dispose() {
+//     _controller.dispose();
+//     super.dispose();
+//   }
+//
+//   void _onTap() async {
+//     await _controller.forward();
+//     await _controller.reverse();
+//
+//     // Navigate to SpeakScreen
+//     Navigator.push(
+//       context,
+//       MaterialPageRoute(
+//         builder: (context) =>
+//             SpeakScreen(categoryKey: widget.title), // existing SpeakScreen
+//       ),
+//     );
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final color = widget.categoryData['color'] as Color;
+//     final iconPath = widget.categoryData['icon'] as String;
+//
+//     return GestureDetector(
+//       onTap: _onTap,
+//       child: AnimatedBuilder(
+//         animation: _animation,
+//         builder: (context, child) {
+//           final scale = 1 + _animation.value;
+//           return Transform.scale(
+//             scale: scale,
+//             child: child,
+//           );
+//         },
+//         child: Container(
+//           decoration: BoxDecoration(
+//             color: color,
+//             shape: BoxShape.circle,
+//             boxShadow: [
+//               BoxShadow(
+//                 color: color.withOpacity(0.6),
+//                 spreadRadius: 2,
+//                 blurRadius: 8,
+//                 offset: const Offset(0, 4),
+//               ),
+//             ],
+//           ),
+//           child: Center(
+//             child: Column(
+//               mainAxisSize: MainAxisSize.min,
+//               children: [
+//                 // Icon or image
+//                 ClipOval(
+//                   child: Image.asset(
+//                     iconPath,
+//                     width: 60,
+//                     height: 60,
+//                     fit: BoxFit.cover,
+//                   ),
+//                 ),
+//                 const SizedBox(height: 8),
+//                 Text(
+//                   widget.title,
+//                   style: const TextStyle(
+//                     fontSize: 20,
+//                     fontWeight: FontWeight.bold,
+//                     color: Colors.white,
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 
 
@@ -1190,3 +1232,19 @@ class _CategoryButtonState extends State<CategoryButton>
 //     );
 //   }
 // }
+
+
+// body: GridView.count(
+//   crossAxisCount: 2,
+//   padding: const EdgeInsets.all(20),
+//   crossAxisSpacing: 20,
+//   mainAxisSpacing: 20,
+//   children: allCategories.keys
+//       .map(
+//         (category) => CategoryButton(
+//       title: category,
+//       categoryData: allCategories[category]!,
+//     ),
+//   )
+//       .toList(),
+// ),
