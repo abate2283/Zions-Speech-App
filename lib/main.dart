@@ -21,106 +21,6 @@ class ZionsTalkingApp extends StatelessWidget {
 
 /// ---------------------
 /// DYNAMIC CATEGORY MAP
-///final Map<String, Map<String, dynamic>> allCategories = {
-//   "Food": {
-//     'color': Colors.orange,
-//     'icon': 'assets/images/apple.png',
-//     'items': [
-//       {'label': 'Apple', 'image': 'assets/images/apple.png'},
-//       {'label': 'Water', 'image': 'assets/images/water.png'},
-//       {'label': 'Juice', 'image': 'assets/images/juice.png'},
-//       {'label': 'Snack', 'image': 'assets/images/snack.png'},
-//     ],
-//   },
-//
-//   "Needs": {
-//     'color': Colors.green,
-//     'icon': 'assets/images/help.png',
-//     'items': [
-//       {'label': 'Help', 'image': 'assets/images/help.png'},
-//       {'label': 'Bathroom', 'image': 'assets/images/toilet.png'},
-//       {'label': 'Break', 'image': 'assets/images/break.png'},
-//       {'label': 'Stop', 'image': 'assets/images/stop.png'},
-//     ],
-//   },
-//
-//   "Emotions": {
-//     'color': Colors.pink,
-//     'icon': 'assets/images/happy.png',
-//     'items': [
-//       {'label': 'Happy', 'image': 'assets/images/happy.png'},
-//       {'label': 'Sad', 'image': 'assets/images/sad.png'},
-//       {'label': 'Mad', 'image': 'assets/images/mad.png'},
-//       {'label': 'Excited', 'image': 'assets/images/excited.png'},
-//     ],
-//   },
-//
-//   "Family": {
-//     'color': Colors.blue,
-//     'icon': 'assets/images/daddy.png',
-//     'items': [
-//       {'label': 'Daddy', 'image': 'assets/images/daddy.png'},
-//       {'label': 'Mommy', 'image': 'assets/images/mommy.png'},
-//       {'label': 'Brother', 'image': 'assets/images/brother.png'},
-//       {'label': 'Sister', 'image': 'assets/images/sister.png'},
-//     ],
-//   },
-//
-//   "Home": {
-//     'color': Colors.brown,
-//     'icon': 'assets/images/home.png',
-//     'items': [
-//       {'label': 'Bed', 'image': 'assets/images/bed.png'},
-//       {'label': 'TV', 'image': 'assets/images/tv.png'},
-//       {'label': 'Kitchen', 'image': 'assets/images/kitchen.png'},
-//       {'label': 'Bath', 'image': 'assets/images/bath.png'},
-//     ],
-//   },
-//
-//   "School": {
-//     'color': Colors.deepPurple,
-//     'icon': 'assets/images/school.png',
-//     'items': [
-//       {'label': 'Teacher', 'image': 'assets/images/teacher.png'},
-//       {'label': 'Class', 'image': 'assets/images/class.png'},
-//       {'label': 'Homework', 'image': 'assets/images/homework.png'},
-//       {'label': 'Bus', 'image': 'assets/images/bus.png'},
-//     ],
-//   },
-//
-//   "Outdoor": {
-//     'color': Colors.teal,
-//     'icon': 'assets/images/tree.png',
-//     'items': [
-//       {'label': 'Park', 'image': 'assets/images/park.png'},
-//       {'label': 'Playground', 'image': 'assets/images/playground.png'},
-//       {'label': 'Walk', 'image': 'assets/images/walk.png'},
-//       {'label': 'Bike', 'image': 'assets/images/bike.png'},
-//     ],
-//   },
-//
-//   "Activities": {
-//     'color': Colors.redAccent,
-//     'icon': 'assets/images/play.png',
-//     'items': [
-//       {'label': 'Read', 'image': 'assets/images/read.png'},
-//       {'label': 'Draw', 'image': 'assets/images/draw.png'},
-//       {'label': 'Music', 'image': 'assets/images/music.png'},
-//       {'label': 'Game', 'image': 'assets/images/game.png'},
-//     ],
-//   },
-//
-//   "Medical": {
-//     'color': Colors.red,
-//     'icon': 'assets/images/doctor.png',
-//     'items': [
-//       {'label': 'Doctor', 'image': 'assets/images/doctor.png'},
-//       {'label': 'Medicine', 'image': 'assets/images/medicine.png'},
-//       {'label': 'Hurt', 'image': 'assets/images/hurt.png'},
-//       {'label': 'Hospital', 'image': 'assets/images/hospital.png'},
-//     ],
-//   },
-// };
 
 final Map<String, Map<String, dynamic>> allCategories = {
   "Food": {
@@ -129,7 +29,51 @@ final Map<String, Map<String, dynamic>> allCategories = {
     'items': [
       {'label': 'Apple', 'image': 'assets/images/apple.png'},
       {'label': 'Water', 'image': 'assets/images/water.png'},
+      {'label': 'Juice', 'image': 'assets/images/juice.png'},
+      {'label': 'Snack', 'image': 'assets/images/snack.png'},
       // add more food items
+    ],
+  },
+
+    "Activities": {
+    'color': Colors.redAccent,
+    'icon': 'assets/images/play.png',
+    'items': [
+      {'label': 'Read', 'image': 'assets/images/read.png'},
+      {'label': 'Draw', 'image': 'assets/images/draw.png'},
+      {'label': 'Music', 'image': 'assets/images/music.png'},
+      {'label': 'Game', 'image': 'assets/images/game.png'},
+    ],
+  },
+
+    "Outdoor": {
+    'color': Colors.teal,
+    'icon': 'assets/images/tree.png',
+    'items': [
+      {'label': 'Park', 'image': 'assets/images/park.png'},
+      {'label': 'Playground', 'image': 'assets/images/playground.png'},
+      {'label': 'Walk', 'image': 'assets/images/walk.png'},
+      {'label': 'Bike', 'image': 'assets/images/bike.png'},
+    ],
+  },
+  "School": {
+    'color': Colors.deepPurple,
+    'icon': 'assets/images/school.png',
+    'items': [
+      {'label': 'Teacher', 'image': 'assets/images/teacher.png'},
+      {'label': 'Class', 'image': 'assets/images/class.png'},
+      {'label': 'Homework', 'image': 'assets/images/homework.png'},
+      {'label': 'Bus', 'image': 'assets/images/bus.png'},
+    ],
+  },
+  "Medical": {
+    'color': Colors.red,
+    'icon': 'assets/images/doctor.png',
+    'items': [
+      {'label': 'Doctor', 'image': 'assets/images/doctor.png'},
+      {'label': 'Medicine', 'image': 'assets/images/medicine.png'},
+      {'label': 'Hurt', 'image': 'assets/images/hurt.png'},
+      {'label': 'Hospital', 'image': 'assets/images/hospital.png'},
     ],
   },
   "Needs": {
@@ -139,6 +83,8 @@ final Map<String, Map<String, dynamic>> allCategories = {
       {'label': 'Help', 'image': 'assets/images/help.png'},
       {'label': 'Toilet', 'image': 'assets/images/toilet.png'},
       {'label': 'Potty', 'image': 'assets/images/potty.png'},
+      {'label': 'Break', 'image': 'assets/images/break.png'},
+      {'label': 'Stop', 'image': 'assets/images/stop.png'},
     ],
   },
   "Emotions": {
@@ -147,6 +93,8 @@ final Map<String, Map<String, dynamic>> allCategories = {
     'items': [
       {'label': 'Happy', 'image': 'assets/images/happy.png'},
       {'label': 'Sad', 'image': 'assets/images/sad.png'},
+      {'label': 'Mad', 'image': 'assets/images/mad.png'},
+      {'label': 'Excited', 'image': 'assets/images/excited.png'},
     ],
   },
   "Family": {
@@ -157,6 +105,16 @@ final Map<String, Map<String, dynamic>> allCategories = {
       {'label': 'Mommy', 'image': 'assets/images/mommy.png'},
       {'label': 'Angel', 'image': 'assets/images/sister.png'},
       {'label': 'Zion', 'image': 'assets/images/zion.png'},
+    ],
+  },
+    "Home": {
+    'color': Colors.brown,
+    'icon': 'assets/images/home.png',
+    'items': [
+      {'label': 'Bed', 'image': 'assets/images/bed.png'},
+      {'label': 'TV', 'image': 'assets/images/tv.png'},
+      {'label': 'Kitchen', 'image': 'assets/images/kitchen.png'},
+      {'label': 'Bath', 'image': 'assets/images/bath.png'},
     ],
   },
 };
